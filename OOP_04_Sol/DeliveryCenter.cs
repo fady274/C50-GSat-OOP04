@@ -1,4 +1,5 @@
-﻿using System;
+﻿using OOP_04_Sol;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -109,6 +110,22 @@ namespace Delivery_Management_System
                     found = true;
                     Console.WriteLine(shipments[i].GetType().Name);
                     shipments[i].PrintShipment();
+                    Console.WriteLine("=============================================");
+                }
+            }
+            if (!found)
+                Console.WriteLine("There are no Shipments!");
+        }
+
+        public void PrintTrackingStatuses()
+        {
+            bool found = false;
+            for (int i = 0; i < size; ++i)
+            {
+                if (shipments[i] is ITrackable)
+                {
+                    found = true;
+                    DeliveryReport.PrintShipment(shipments[i]);
                     Console.WriteLine("=============================================");
                 }
             }

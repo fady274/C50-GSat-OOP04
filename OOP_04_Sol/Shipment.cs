@@ -1,17 +1,18 @@
-﻿using System;
+﻿using OOP_04_Sol;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Delivery_Management_System
 {
-    internal class Shipment
+    internal abstract class Shipment : ITrackable , IInsurable
     {
         #region Fields
 
         string trackingCode = "UnKnown";
         string description = "UnKnown";
-        decimal weight =1;
-        decimal deliveryFee = 50;
+        decimal weight = 1;
+        protected decimal deliveryFee = 50;
         #endregion
 
         #region Properties
@@ -25,7 +26,7 @@ namespace Delivery_Management_System
                 if (!string.IsNullOrWhiteSpace(value))
                     trackingCode = value.Trim();
             }
-        } 
+        }
 
         public string Description
         {
@@ -35,7 +36,7 @@ namespace Delivery_Management_System
                 if (!String.IsNullOrWhiteSpace(value))
                     description = value.Trim();
             }
-           
+
         }
         public decimal Weight
         {
@@ -52,26 +53,29 @@ namespace Delivery_Management_System
             private set
             {
                 if (value > 0)
-                    deliveryFee = value; 
+                    deliveryFee = value;
             }
         }
-       
-        public virtual decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5);
+
+        public abstract decimal EstimatedCost { get; }
+
+        public string Status { get; set; } = "Ready";
 
         #endregion
 
         #region Constructors
 
-        public Shipment (string trackingCode ,string description, decimal weight , decimal deliveryFee ,DeliveryAddress destination)
+        public Shipment (string trackingCode ,string description, decimal weight , decimal deliveryFee ,DeliveryAddress destination, string status = "Ready")
         {
             TrackingCode = trackingCode;
             Description = description;
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination;
+            Status = status;
         }
 
-        public Shipment(string trackingcode) : this(trackingcode, "UnKnown", 1, 50, default) 
+        public Shipment(string trackingcode) : this(trackingcode, "UnKnown", 1, 50, default, "Ready") 
         {  }
 
 
@@ -84,12 +88,7 @@ namespace Delivery_Management_System
             DeliveryFee = newfee;
         }
 
-        public virtual void PrintShipment()
-        {
-            Console.WriteLine($"Delivary Info : \n{Destination.GetFullAddress()}\nTracking code : {TrackingCode}\n" +
-                              $"Description : {Description}\nWeight : {Weight}\n" +
-                              $"DeliveryFee : {DeliveryFee}\nEstimatedCost : {EstimatedCost}");
-        }
+        public abstract void PrintShipment();
 
         public void UpdateWeight(decimal weight)
         {
@@ -101,6 +100,13 @@ namespace Delivery_Management_System
             if (extraPackingWeight > 0)
             Weight = weight + extraPackingWeight;
         }
+
+        public string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is {Status}";
+        }
+
+        public abstract decimal CalculateInsurance();
 
         #endregion
     }

@@ -9,8 +9,8 @@ namespace Delivery_Management_System
         #region Constructors
 
         public PriorityInternationalShipment(string trackingCode, string description, decimal weight,
-            decimal deliveryFee, DeliveryAddress destination, string destinationCountry, decimal customsFee)
-            : base(trackingCode, description, weight, deliveryFee, destination, destinationCountry, customsFee)
+            decimal deliveryFee, DeliveryAddress destination, string destinationCountry, decimal customsFee, string status = "Ready")
+            : base(trackingCode, description, weight, deliveryFee, destination, destinationCountry, customsFee, status)
         { }
 
         #endregion

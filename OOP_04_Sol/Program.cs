@@ -1,4 +1,6 @@
-﻿namespace OOP_04_Sol
+﻿using Delivery_Management_System;
+
+namespace OOP_04_Sol
 {
     internal class Program
     {
@@ -40,6 +42,57 @@
 
             //==========================================================================
             #endregion
+
+            #region Last
+            string centerName = InputHandler.GetString("Center Name");
+            DeliveryCenter center = new DeliveryCenter(centerName);
+
+            Console.WriteLine("Enter Standard Shipment Details:");
+            StandardShipment standard = InputHandler.GetStanderedShipmentFromUser();
+
+            Console.WriteLine("Enter Express Shipment Details:");
+            ExpressShipment express = InputHandler.GetExpressShipment();
+
+            Console.WriteLine("Enter International Shipment Details:");
+            InternationalShipment international = InputHandler.GetInternationalShipment();
+
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+
+            Console.WriteLine("==========================================");
+            Console.WriteLine(center.CenterName);
+            Console.WriteLine("==========================================");
+            center.PrintAllShipments();
+
+            Console.WriteLine("Tracking Status");
+            center.PrintTrackingStatuses();
+
+            Console.WriteLine("Insurance");
+            DeliveryReport.PrintInsurance(standard);
+            DeliveryReport.PrintInsurance(express);
+            DeliveryReport.PrintInsurance(international);
+
+            ITrackable[] trackables = { standard, express, international };
+            Console.WriteLine("==========================================");
+            Console.WriteLine("ITrackable Array");
+            foreach (ITrackable item in trackables)
+            {
+                DeliveryReport.PrintShipment(item);
+            }
+
+            IInsurable[] insurables = { standard, express, international };
+            Console.WriteLine("==========================================");
+            Console.WriteLine("IInsurable Array");
+            foreach (IInsurable item in insurables)
+            {
+                DeliveryReport.PrintInsurance(item);
+            }
+
+            Console.WriteLine("==========================================");
+            Console.WriteLine("Interface Polymorphism Demonstrated Successfully");
+            #endregion
+
         }
     }
 }

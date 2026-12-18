@@ -35,15 +35,15 @@ namespace Delivery_Management_System
             }
         }
 
-        public override decimal EstimatedCost => base.EstimatedCost + CustomsFee;
+        public override decimal EstimatedCost => DeliveryFee + ((decimal)Weight * 5) + CustomsFee;
 
         #endregion
 
         #region Constructors
 
         public InternationalShipment(string trackingCode, string description, decimal weight,
-           decimal deliveryFee, DeliveryAddress destination, string destinationCountry ,decimal customsFee)
-           : base(trackingCode, description, weight, deliveryFee, destination)
+           decimal deliveryFee, DeliveryAddress destination, string destinationCountry ,decimal customsFee, string status = "Ready")
+           : base(trackingCode, description, weight, deliveryFee, destination, status)
         {
             DestinationCountry = destinationCountry;
             CustomsFee = customsFee;
@@ -55,13 +55,19 @@ namespace Delivery_Management_System
 
         public override void PrintShipment()
         {
-            base.PrintShipment();
-            Console.WriteLine($"DestinationCountry {DestinationCountry}\nCustomsFee :{CustomsFee}");
+            Console.WriteLine($"Delivary Info : \n{Destination.GetFullAddress()}\nTracking code : {TrackingCode}\n" +
+                  $"Description : {Description}\nWeight : {Weight}\n" +
+                  $"DeliveryFee : {DeliveryFee}\nEstimatedCost : {EstimatedCost}\nDestinationCountry {DestinationCountry}\nCustomsFee :{CustomsFee}");
         }
 
         public virtual void GenerateCustomsReport()
         {
             Console.WriteLine($"Customs Report - Tracking Code: {TrackingCode}, Destination: {DestinationCountry}, Customs Fee: {CustomsFee}");
+        }
+
+        public override decimal CalculateInsurance()
+        {
+            return (EstimatedCost * 0.12m);
         }
 
         #endregion

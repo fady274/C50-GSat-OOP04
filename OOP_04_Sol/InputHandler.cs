@@ -63,9 +63,10 @@ namespace Delivery_Management_System
             string City = GetString("City");
             string Street = GetString("Street");
             int BuldingNumber = GetInt("BuldingNumber");
+            string Status = GetString("Status");
             
             return new StandardShipment(TrackingCode, Description, Weight, Fee,
-                new DeliveryAddress(City, Street, BuldingNumber)); ;
+                new DeliveryAddress(City, Street, BuldingNumber), Status);
 
         }
         public static ExpressShipment GetExpressShipment()
@@ -75,7 +76,7 @@ namespace Delivery_Management_System
             decimal extrafee = GetDecimal("Extra Fee");
 
             return  new ExpressShipment(tempObj.TrackingCode, tempObj.Description,
-                tempObj.Weight, tempObj.DeliveryFee, tempObj.Destination, extrafee);
+                tempObj.Weight, tempObj.DeliveryFee, tempObj.Destination, extrafee, tempObj.Status);
         }
 
         public static InternationalShipment GetInternationalShipment()
@@ -86,7 +87,7 @@ namespace Delivery_Management_System
             decimal CustomsFee = GetDecimal("CustomsFee");
 
             return new InternationalShipment(tempObj.TrackingCode, tempObj.Description
-                , tempObj.Weight, tempObj.DeliveryFee, tempObj.Destination, DestinationCountry, CustomsFee);
+                , tempObj.Weight, tempObj.DeliveryFee, tempObj.Destination, DestinationCountry, CustomsFee, tempObj.Status);
         }
     }
 }
